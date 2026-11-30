@@ -31,48 +31,26 @@ function tile_out(int $code, array $body = []): void {
     exit;
 }
 
-$cfg = __DIR__ . '/config.php';
-if (!is_file($cfg)) tile_out(404);
-require $cfg;
+require __DIR__ . '/store.php';
+if (!store_config()) tile_out(404);
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') tile_out(405);
 
 $id = (string)($_GET['id'] ?? '');
 if (!in_array($id, ['overdue', 'due-week'], true)) tile_out(404);
 
-/* ---------- database (same settings as api.php) ---------- */
-try {
-    if (defined('DB_DRIVER') && DB_DRIVER === 'sqlite') {
-        $pdo = new PDO('sqlite:' . DB_SQLITE_PATH);
-        $mysql = false;
-    } else {
-        $pdo = new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS,
-            [PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 2]);
-        $mysql = true;
-    }
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-} catch (Throwable $e) { tile_out(503); }
+/* ---------- database (all reads go through store.php) ---------- */
+try { store_db(1); } catch (Throwable $e) { tile_out(503); }
 
 /* ---------- the tile code: config.php first, else the one made in Setup › Dashboard tiles ---------- */
 $token = defined('TILE_TOKEN') ? trim((string)TILE_TOKEN) : '';
 if ($token === '') {
-    try {
-        $st = $pdo->prepare("SELECT v FROM tdc_secrets WHERE k = 'TILE_TOKEN'"); $st->execute();
-        $token = (string)($st->fetch()['v'] ?? '');
-    } catch (Throwable $e) { $token = ''; }   // table not made yet = tiles off
+    try { $token = store_secret('TILE_TOKEN'); } catch (Throwable $e) { $token = ''; }
 }
 if (strlen($token) < 32) tile_out(404);                       // tiles turned off
 
 /* ---------- rate limit (checked before the token, so guessing is slow too) ---------- */
 try {
-    $pdo->exec('CREATE TABLE IF NOT EXISTS tdc_tilerate (minute BIGINT NOT NULL PRIMARY KEY, hits INT NOT NULL)');
-    $m = intdiv(time(), 60);
-    $pdo->prepare('DELETE FROM tdc_tilerate WHERE minute < ?')->execute([$m - 5]);
-    $pdo->prepare($mysql
-        ? 'INSERT INTO tdc_tilerate (minute, hits) VALUES (?, 1) ON DUPLICATE KEY UPDATE hits = hits + 1'
-        : 'INSERT INTO tdc_tilerate (minute, hits) VALUES (?, 1) ON CONFLICT(minute) DO UPDATE SET hits = hits + 1')->execute([$m]);
-    $st = $pdo->prepare('SELECT hits FROM tdc_tilerate WHERE minute = ?'); $st->execute([$m]);
-    if ((int)($st->fetch()['hits'] ?? 0) > TILE_RATE) { header('Retry-After: 60'); tile_out(429); }
+    if (store_tile_hit() > TILE_RATE) { header('Retry-After: 60'); tile_out(429); }
 } catch (Throwable $e) { tile_out(503); }
 
 /* ---------- token ---------- */
@@ -84,13 +62,7 @@ $given = preg_match('/^Bearer\s+(\S+)$/i', $auth, $mm) ? $mm[1] : '';
 if ($given === '' || !hash_equals($token, $given)) tile_out(401);
 
 /* ---------- the snapshot ---------- */
-$snap = null;
-try {
-    $st = $pdo->prepare("SELECT data FROM tdc_docs WHERE col = 'settings' AND id = 'tiles'");
-    $st->execute();
-    $row = $st->fetch();
-    if ($row) $snap = json_decode((string)$row['data'], true);
-} catch (Throwable $e) { tile_out(503); }
+try { $snap = store_get('settings', 'tiles'); } catch (Throwable $e) { tile_out(503); }
 $tasks = (is_array($snap) && is_array($snap['tasks'] ?? null)) ? $snap['tasks'] : [];
 
 $tz    = new DateTimeZone(TILE_TZ);
