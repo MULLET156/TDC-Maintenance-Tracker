@@ -16,8 +16,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230E6B73%27/%3E%3Cpath d=%27M9 16.5l4.5 4.5L23 11%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>/* colour-coded header buttons, the same in all three apps: lists = navy, new = the app colour, log = olive, setup = grey */
 :root{--hb-nav:#1c3466;--hb-nav-soft:#dfe6f4;--hb-log:#4E5833;--hb-log-soft:#e5e9d8;--hb-set:#46575B;--hb-set-soft:#E4EAEA;--hb-fg:#ffffff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hb-nav:#93b4ff;--hb-nav-soft:#1d2a44;--hb-log:#b5c48a;--hb-log-soft:#2a3322;--hb-set:#b7c4c6;--hb-set-soft:#26343a;--hb-fg:#111a1d}}
-:root[data-theme="dark"]{--hb-nav:#93b4ff;--hb-nav-soft:#1d2a44;--hb-log:#b5c48a;--hb-log-soft:#2a3322;--hb-set:#b7c4c6;--hb-set-soft:#26343a;--hb-fg:#111a1d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hb-nav:#85A1DE;--hb-nav-soft:#1d2a44;--hb-log:#99AA6B;--hb-log-soft:#2a3322;--hb-set:#90A5AA;--hb-set-soft:#26343a;--hb-fg:#111a1d}}
+:root[data-theme="dark"]{--hb-nav:#85A1DE;--hb-nav-soft:#1d2a44;--hb-log:#99AA6B;--hb-log-soft:#2a3322;--hb-set:#90A5AA;--hb-set-soft:#26343a;--hb-fg:#111a1d}
 :root:not([data-theme="arcade"]):not([data-theme="quest"]) .hbar #allbtn{border:1.5px solid var(--hb-nav);background:var(--hb-nav-soft);color:var(--hb-nav)}
 :root:not([data-theme="arcade"]):not([data-theme="quest"]) .hbar #allbtn[aria-pressed="true"]{background:var(--hb-nav);border-color:var(--hb-nav);color:var(--hb-fg)}
 :root:not([data-theme="arcade"]):not([data-theme="quest"]) .hbar #newbtn{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -30,7 +30,13 @@
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tdc-shared.css">
 <script src="tdc-shared.js" defer></script>
-<style>@media (pointer:coarse) and (max-width:640px){html #who{width:84px!important}}</style>
+<style>html .tdc-gh .tdc-gicon .ic{width:17px;height:17px}
+html .tdc-gh > div.toolbar:not(:first-child):not(.tdc-gcount):not(.tdc-gchev){margin-left:auto!important;font-family:var(--f-body)!important;font-size:14px!important;color:var(--ink)!important}
+html .tdc-gh > div.toolbar .btn{font-family:var(--f-body)!important}
+html:root[data-theme="arcade"] .tdc-gh,html:root[data-theme="quest"] .tdc-gh{font-family:var(--f-display)!important;font-stretch:normal!important}
+html:root[data-theme="arcade"] .tdc-gh{font-size:13px!important;font-weight:400!important;line-height:1.6!important;text-shadow:2px 2px 0 #fff}
+html:root[data-theme="quest"] .tdc-gh{color:var(--accent)!important;letter-spacing:.08em!important}
+@media (pointer:coarse) and (max-width:640px){html #who{width:84px!important}}</style>
 <style>
 /* Layout: one working column; status band on top, tabbed checklists below, each task an indicator-strip row */
 :root{
@@ -45,12 +51,12 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="arcade"]):not([data-theme="quest"]){
   --bg:#11191C; --surface:#18242A; --sunk:#1F2E34; --line:#2D3E45;
-  --ink:#E5EBE7; --muted:#9AA69F; --accent:#17AFBC; --accent-ink:#11191C; --accent-soft:#173940;
+  --ink:#E5EBE7; --muted:#9AA69F; --accent:#149AA5; --accent-ink:#11191C; --accent-soft:#173940;
   --over:#E98680; --over-soft:#413336; --soon:#F58500; --soon-soft:#403522;
   --ok:#47BB5B; --ok-soft:#204032; --new:#96A9AD; --new-soft:#2E3C42; --scrim:rgba(0,0,0,.65); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#11191C; --surface:#18242A; --sunk:#1F2E34; --line:#2D3E45;
-  --ink:#E5EBE7; --muted:#9AA69F; --accent:#17AFBC; --accent-ink:#11191C; --accent-soft:#173940;
+  --ink:#E5EBE7; --muted:#9AA69F; --accent:#149AA5; --accent-ink:#11191C; --accent-soft:#173940;
   --over:#E98680; --over-soft:#413336; --soon:#F58500; --soon-soft:#403522;
   --ok:#47BB5B; --ok-soft:#204032; --new:#96A9AD; --new-soft:#2E3C42; --scrim:rgba(0,0,0,.65); color-scheme:dark}
 *{box-sizing:border-box}
@@ -1342,9 +1348,8 @@ function statusSections(set){
   return set.map(st=>{
     const tasks=sorted().filter(t=>!t.off&&t.freq!=="Optional"&&t.list!=="downtime"&&LISTS.some(l=>l.k===t.list)&&statusOf(t).s===st&&passFind(t));
     if(!tasks.length)return "";
-    const ck=S.tab+":st-"+st,col=colGet(ck);
-    const head=`<div class="sec-head"><h2 style="--tc:var(--${st});--tc-soft:var(--${st}-soft)"><button type="button" class="secbtn" id="sec-${S.tab}-st-${st}" data-collapse="${ck}" aria-expanded="${!col}"><span class="lic">${ic(st)}</span>${ST_LBL[st]}<span class="seccount">${tasks.length}</span><span class="chev">${ic("chev")}</span></button></h2></div>`;
-    if(col)return `<div class="section collapsed">${head}</div>`;
+    const ck=S.tab+":st-"+st;
+    const head=`<div class="tdc-gh" id="sec-${S.tab}-st-${st}" data-gk="${ck}" style="--gc:var(--${st});--gc-soft:var(--${st}-soft)"><span><span class="tdc-gicon">${ic(st)}</span>${ST_LBL[st]}</span><span class="tdc-gcount">${tasks.length}</span></div>`;
     return `<div class="section">${head}<div class="list">${tasks.map(rowHTML).join("")}</div></div>`}).join("")}
 function listSection(k,filterSet){
   const meta=LISTS.find(l=>l.k===k);
@@ -1357,9 +1362,8 @@ function listSection(k,filterSet){
   const canAct=S.canWrite&&!filterSet&&tasks.length&&k!=="optional"&&k!=="downtime";
   const resetBtn=S.confirm==="reset-"+k?`<span class="confirm">Mark all ${k} tasks not done? <button class="btn danger" data-reset="${k}">Reset</button><button class="btn ghost" data-cancel>Cancel</button></span>`:`<button class="btn ghost" data-ask="reset-${k}">Reset ${k} tasks</button>`;
   const own=S.tab==="all"&&S.allList===k,tools=canAct?`<div class="toolbar">${resetBtn}<button class="btn" data-open="all-${k}">${groupOpen?"Close":ic("check")+"Log all "+k+" tasks"}</button></div>`:"";
-  const ck=S.tab+":"+k,col=colGet(ck);
-  const head=own?`<div class="sec-head"><h2 style="--tc:var(--c-${k});--tc-soft:var(--c-${k}-soft)"><span class="secbtn" style="cursor:default"><span class="lic">${ic(k)}</span>${esc(meta.title)}<span class="seccount">${tasks.length}</span></span></h2>${tools}</div>`:`<div class="sec-head"><h2 style="--tc:var(--c-${k});--tc-soft:var(--c-${k}-soft)"><button type="button" class="secbtn" id="sec-${ck.replace(":","-")}" data-collapse="${ck}" aria-expanded="${!col}"><span class="lic">${ic(k)}</span>${esc(meta.title)}<span class="seccount">${tasks.length}</span><span class="chev">${ic("chev")}</span></button></h2>${col?"":tools}</div>`;
-  if(!own&&col&&tasks.length)return `<div class="section collapsed">${head}</div>`;
+  const ck=S.tab+":"+k;
+  const head=`<div class="tdc-gh" id="sec-${ck.replace(":","-")}" data-gk="${ck}" style="--gc:var(--c-${k});--gc-soft:var(--c-${k}-soft)"><span><span class="tdc-gicon">${ic(k)}</span>${esc(meta.title)}</span><span class="tdc-gcount">${tasks.length}</span>${tools}</div>`;
   const gp=groupOpen?`<div class="list" style="margin-bottom:2px">${panelHTML(null,k)}</div>`:"";
   if(!tasks.length)return (filterSet||finding())?"":`<div class="section">${head}<div class="empty">${k==="downtime"?"<strong>No downtime chores yet</strong>Add deep-clean and catch-up chores with Edit tasks: things to do on a slow day or during a closure. They have no due date; the ones done longest ago rise to the top.":`No ${k} tasks yet. Tap Edit tasks to add some.`}</div></div>`;
   const hint=k==="optional"&&!filterSet&&S.canWrite?`<p class="note" style="margin:0">Turn tasks on or off on the Setup page. A task that's on moves into the section for its frequency and gets due dates; turning one off sends it back here.</p>`:"";
@@ -1466,7 +1470,7 @@ function editListsHTML(only){
   return LISTS.filter(l=>!only||l.k===only).map(l=>{
     const ts=sorted().filter(t=>t.list===l.k); if(l.k==="optional")ts.sort(byFreq);
     {const isOff=t=>!!t.off||t.freq==="Optional";const on=ts.filter(t=>!isOff(t)),off=ts.filter(isOff);ts.length=0;ts.push(...on,...off)}
-    return `<div class="section">${only?"":`<div class="sec-head"><h2 style="--tc:var(--c-${l.k});--tc-soft:var(--c-${l.k}-soft)"><span class="lic">${ic(l.k)}</span>${esc(l.title)}</h2></div>`}<div class="list">
+    return `<div class="section">${only?"":`<div class="tdc-gh" data-gk="edit:${l.k}" style="--gc:var(--c-${l.k});--gc-soft:var(--c-${l.k}-soft)"><span><span class="tdc-gicon">${ic(l.k)}</span>${esc(l.title)}</span><span class="tdc-gcount">${ts.length}</span></div>`}<div class="list">
       ${ts.map(t=>`<div class="setup-row${t.off?" is-off":""}" data-row="${t.id}" data-list="${l.k}" data-grp="${t.off||t.freq==="Optional"?"off":"on"}">
         <button class="grip" type="button" id="gr-${t.id}" aria-label="Drag to reorder ${esc(t.name)}. Arrow keys move it up or down." title="Drag to reorder">${GRIP}</button>
         ${swCell(t)}
