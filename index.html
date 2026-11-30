@@ -710,7 +710,10 @@ body[data-view]{background-color:var(--bg)!important}
 <div id="toast" class="tdc-toast" hidden></div>
 
 <script>
-/* ---------- hosted data store: talks to api.php, signs in with the office password ---------- */
+/* ---------- hosted data store: talks to api.php, signs in with the office password ----------
+   This is the ONLY code in the page that reaches the server. The rest of the page reads and writes through
+   S.db (doc/collection calls on tasks, log and settings), which is this object. On the server, store.php does
+   every database read and write. README.md › "What the tracker stores" lists what is kept. */
 window.TDC=(function(){
   const API="api.php";
   let lastRev=-1,signedOutHook=null,pollT=null,refreshT=null,busy=false;
