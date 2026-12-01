@@ -30,7 +30,10 @@
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tdc-shared.css">
 <script src="tdc-shared.js" defer></script>
-<style>html .tdc-gh .tdc-gicon .ic{width:17px;height:17px}
+<style>/* dark mode: accent text uses the lighter text shade #17AFBC (DESIGN.md §2), fills keep #149AA5 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="arcade"]):not([data-theme="quest"]) .hbar #newbtn:not([aria-pressed="true"]){color:#17AFBC}}
+:root[data-theme="dark"] .hbar #newbtn:not([aria-pressed="true"]){color:#17AFBC}
+html .tdc-gh .tdc-gicon .ic{width:17px;height:17px}
 html .tdc-gh > div.toolbar:not(:first-child):not(.tdc-gcount):not(.tdc-gchev){margin-left:auto!important;font-family:var(--f-body)!important;font-size:14px!important;color:var(--ink)!important}
 html .tdc-gh > div.toolbar .btn{font-family:var(--f-body)!important}
 html:root[data-theme="arcade"] .tdc-gh,html:root[data-theme="quest"] .tdc-gh{font-family:var(--f-display)!important;font-stretch:normal!important}
@@ -442,7 +445,7 @@ header.top{display:flex;flex-direction:column;align-items:stretch;justify-conten
 .ptab[data-tab="monthly"]{--tc:var(--c-monthly);--tc-soft:var(--c-monthly-soft);--tc-fg:var(--c-monthly-fg)}
 .ptab[data-tab="quarterly"]{--tc:var(--c-quarterly);--tc-soft:var(--c-quarterly-soft);--tc-fg:var(--c-quarterly-fg)}
 .ptab[data-tab="yearly"]{--tc:var(--c-yearly);--tc-soft:var(--c-yearly-soft);--tc-fg:var(--c-yearly-fg)}
-.ptabs:has(.ptab[aria-selected="true"]) .ptab[aria-selected="false"]{opacity:.75}
+.ptabs:has(.ptab[aria-selected="true"]) .ptab[aria-selected="false"]{opacity:1}
 .ptabs .ptab[aria-selected="false"]:hover{opacity:.92}
 .ptab[aria-selected="true"]{background:var(--tc);color:var(--tc-fg);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink);z-index:1}
 .ptab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--ink)}
@@ -694,7 +697,7 @@ body[data-view]{background-color:var(--bg)!important}
         <div class="sync" role="status"><span class="dot busy" id="dot"></span><span id="syncTxt">Connecting…</span></div>
         <div class="whoami">
           <label for="who" title="Logging as"><span class="hic" data-ic="user"></span><span class="wlbl">Logging as</span></label>
-          <select id="who"></select>
+          <select id="who" aria-label="Logging as"></select>
         </div>
       </div>
       <div class="hdr-row2">
@@ -1529,7 +1532,7 @@ function renderSetupBtn(){for(const [id,t] of [["setupbtn","setup"],["logbtn","h
 function renderTabs(C){renderSetupBtn();C=C||statusCounts();const ready=S.loaded.t;
   $("#tabs").innerHTML=PAGES.map(([k,l])=>{const n=ready?(k==="today"?needN(C.all):C.all[k]):null;
     return `<button class="ptab" id="pt-${k}" role="tab" data-tab="${k}" aria-selected="${S.tab===k}" aria-label="${l}${n!=null?`, ${n} task${n===1?"":"s"}`:""}"><span class="pt1">${ic(k)}<span class="n${n===0?" zero":""}">${n==null?"–":n}</span></span><span class="pl">${l}</span></button>`}).join("")
-    +`<button class="ptab pmore" type="button" data-more aria-selected="${["all","history","setup"].includes(S.tab)}" aria-label="More: all tasks, log, setup, sound and theme"><span class="pt1">${ic("menu")}</span><span class="pl">More</span></button>`;
+    +`<button class="ptab pmore" type="button" role="tab" data-more aria-selected="${["all","history","setup"].includes(S.tab)}" aria-label="More: all tasks, log, setup, sound and theme"><span class="pt1">${ic("menu")}</span><span class="pl">More</span></button>`;
   pageHead(C);
 }
 function fitTa(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
