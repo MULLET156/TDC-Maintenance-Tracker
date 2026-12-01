@@ -110,3 +110,7 @@ Use **Setup → Import & export → Full backup** regularly (for example monthly
 - Every request to `api.php` needs the sign-in cookie, except signing in itself. Ten wrong passwords from one network blocks sign-in for 15 minutes.
 - Sign-ins last 90 days per device. **Setup → Sign out** ends it on that device; changing `OFFICE_PASSWORD` ends it everywhere.
 - Keep patient names and other patient information out of task notes.
+
+## License
+
+Copyright © 2026 Ryan A. Millet. **All rights reserved.** The code is public so it can be read, but it may not be copied, changed, sold or used without written permission. See [LICENSE](LICENSE).
