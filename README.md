@@ -1,6 +1,8 @@
-# TDC Maintenance Tracker
+# TDC Office Tasks
 
-Daily, weekly, monthly, quarterly and yearly maintenance checklists for Toledo Dental Care, with a shared completion log. Staff sign in with one office password; tasks, the log and settings are stored in a MySQL database on Hostinger.
+*(Called the Maintenance Tracker until December 2026; the repo was TDC-Maintenance-Tracker.)*
+
+Daily, weekly, monthly, quarterly and yearly recurring office tasks for Toledo Dental Care, plus a Downtime list for slow days, with a shared completion log. Staff sign in with one office password; tasks, the log and settings are stored in a MySQL database on Hostinger.
 
 ## Files
 
@@ -19,7 +21,7 @@ Requirements: Hostinger web hosting with PHP 8.1 or newer and MySQL (Premium or 
 ## Set up on Hostinger
 
 ### 1. Choose where it lives and turn on SSL
-In hPanel, pick the website or subdomain for the tracker (for example `maintenance.yourdomain.com`; a subdomain is created under **Domains → Subdomains**). Under **Security → SSL**, make sure SSL is active. The tracker always redirects to `https://`.
+In hPanel, pick the website or subdomain for the tracker (for example `tasks.yourdomain.com`; a subdomain is created under **Domains → Subdomains**). Under **Security → SSL**, make sure SSL is active. The tracker always redirects to `https://`.
 
 ### 2. Create the database
 **Databases → Management → Create a new MySQL database.** Note the database name, username and password. Hostinger adds a prefix such as `u123456789_` to the name and username; you'll need the full versions.
@@ -29,9 +31,9 @@ In hPanel, pick the website or subdomain for the tracker (for example `maintenan
 
 1. Because this repository is private, copy the **SSH key** Hostinger shows on that page. On GitHub, open this repository → **Settings → Deploy keys → Add deploy key**, paste it, and leave "Allow write access" unchecked.
 2. Back in hPanel, under **Create a New Repository**:
-   - Repository: `git@github.com:MULLET156/TDC-maintenance-tracker.git`
+   - Repository: `git@github.com:MULLET156/TDC-Office-Tasks.git`
    - Branch: `main`
-   - Directory: leave empty to install at the root of the site, or enter a folder name (for example `maintenance`). **The folder must be empty.**
+   - Directory: leave empty to install at the root of the site, or enter a folder name (for example `tasks`). **The folder must be empty.**
 3. Click **Create**, then **Deploy**.
 4. Optional, for automatic updates: click **Auto Deployment**, copy the webhook URL, and add it on GitHub under **Settings → Webhooks → Add webhook** (Payload URL = that link, event = "Just the push event"). After that, every push to `main` updates the live site.
 
@@ -66,7 +68,7 @@ Edit the files and push to `main`. With auto deployment on, Hostinger picks the 
 
 ## Dental Dashboard tiles
 
-The Dental Dashboard can show two tiles from this tracker: **Overdue maintenance** and **Due this week**. They show only task names, how often each is due, dates and counts. They are off until you turn them on:
+The Dental Dashboard can show two tiles from this tracker: **Overdue tasks** and **Due this week**. They show only task names, how often each is due, dates and counts. They are off until you turn them on:
 
 1. In the tracker, open **Setup › Dashboard tiles** and tap **Turn on and copy code**.
 2. Paste the code into the Dental Dashboard's settings, with the tile addresses `https://<this site>/tdc/tiles/overdue` and `https://<this site>/tdc/tiles/due-week`.
@@ -83,7 +85,7 @@ Everything lives in the tracker's own MySQL database on Hostinger. **There is no
 
 | Collection | One entry per | What's in it |
 |---|---|---|
-| `tasks` | maintenance task | name; how often (Daily, Weekly, Monthly, Quarterly, Yearly, Downtime, or Optional); its order in the list; on or switched off; schedule choices (which weekdays, the day of the week, a due-by date, which quarters); subtasks and which are ticked; when it was last done, by whose initials, with any note |
+| `tasks` | recurring task | name; how often (Daily, Weekly, Monthly, Quarterly, Yearly, Downtime, or Optional); its order in the list; on or switched off; schedule choices (which weekdays, the day of the week, a due-by date, which quarters); subtasks and which are ticked; when it was last done, by whose initials, with any note |
 | `log` | time a task was logged done | which task or list, date, staff initials, optional note, and the exact time it was saved |
 | `settings` | setting | `team` (staff initials for "Logging as"), `clinic` (open days), `rules` (how early "due soon" starts for each frequency), `resets` (when a list was last marked "not done"), `logo-light` / `logo-dark` (the uploaded logo images), `tiles` (the Dashboard tile list: each active task's name, frequency and the day it turns overdue) |
 

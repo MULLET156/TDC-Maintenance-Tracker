@@ -7,11 +7,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0E6B73">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Maintenance">
+<meta name="apple-mobile-web-app-title" content="Tasks">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>TDC Maintenance Tracker</title>
-<meta name="description" content="Toledo Dental Care maintenance checklists and completion log.">
+<title>TDC Office Tasks</title>
+<meta name="description" content="Toledo Dental Care recurring office tasks, checklists and completion log.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230E6B73%27/%3E%3Cpath d=%27M9 16.5l4.5 4.5L23 11%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>/* colour-coded header buttons, the same in all three apps: lists = navy, new = the app colour, log = olive, setup = grey */
@@ -678,7 +678,7 @@ body[data-view]{background-color:var(--bg)!important}
 
 </head>
 <body>
-<div id="signin" hidden><div class="sg-card"><div class="sg-brand"><h1>Maintenance Tracker</h1><p>Toledo Dental Care</p></div>
+<div id="signin" hidden><div class="sg-card"><div class="sg-brand"><h1>Office Tasks</h1><p>Toledo Dental Care</p></div>
   <form id="signinForm" autocomplete="on"><label for="signinPw">Office password</label><input type="password" id="signinPw" name="password" autocomplete="current-password" required><button class="btn primary" type="submit">Sign in</button></form>
   <p id="signinMsg" role="alert"></p><p class="sg-note">This device stays signed in for 90 days. Sign out under Setup.</p></div></div>
 
@@ -688,7 +688,7 @@ body[data-view]{background-color:var(--bg)!important}
     <div class="brand">
       <div class="logo"><img class="logo-l" alt="Logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNDAgNjQiPjxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iMjM3IiBoZWlnaHQ9IjYxIiByeD0iMTAiIGZpbGw9IiNGM0Y3RjciIHN0cm9rZT0iI0E5QkFCRCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM1RjczNzgiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIwIiB5PSIxOCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI4IiByeD0iNCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMjciIHI9IjMuNCIvPjxwYXRoIGQ9Ik0yMSA0M2wxMC0xMCA3IDcgNS01IDEwIDkiLz48L2c+PHRleHQgeD0iNjgiIHk9IjQwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM1RjczNzgiPllvdXIgbG9nbyBoZXJlPC90ZXh0Pjwvc3ZnPg=="><img class="logo-d" alt="Logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNDAgNjQiPjxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iMjM3IiBoZWlnaHQ9IjYxIiByeD0iMTAiIGZpbGw9IiMxNTI2MjkiIHN0cm9rZT0iIzRBNjI2NiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNBN0JCQkYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIwIiB5PSIxOCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI4IiByeD0iNCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMjciIHI9IjMuNCIvPjxwYXRoIGQ9Ik0yMSA0M2wxMC0xMCA3IDcgNS01IDEwIDkiLz48L2c+PHRleHQgeD0iNjgiIHk9IjQwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNBN0JCQkYiPllvdXIgbG9nbyBoZXJlPC90ZXh0Pjwvc3ZnPg=="></div>
     </div>
-    <div class="title-row"><h1>Maintenance Tracker</h1><div class="date hdr-date" id="today"></div></div>
+    <div class="title-row"><h1>Office Tasks</h1><div class="date hdr-date" id="today"></div></div>
     <div class="hdr-tools">
       <div class="hdr-row">
         <button class="soundbtn iconbtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
@@ -1111,7 +1111,7 @@ async function fetchAllLog(){let out=[],cur=null;for(let i=0;i<50;i++){let q=S.d
 async function exportLog(q){if(!S.dl){toast("Downloads aren't available here.");return}
   try{toast("Preparing the export…");let rows=await fetchAllLog();if(q)rows=rows.filter(e=>(logName(e)+" "+e.initials+" "+(e.note||"")).toLowerCase().includes(q));if(!rows.length){toast("No entries match that search.");return}rows.sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.at||"").localeCompare(b.at||""));
     const lines=[["Date","Task","Initials","Note","Logged at"].map(csvCell).join(",")].concat(rows.map(e=>[e.date,logName(e),e.initials,e.note||"",e.at||""].map(csvCell).join(",")));
-    await S.dl.save({filename:`TDC maintenance log${q?" - "+q.replace(/[^\w ]+/g,"").trim().slice(0,40):""} ${todayISO()}.csv`,data:lines.join("\r\n")});toast(`Exported ${rows.length} entr${rows.length===1?"y":"ies"}${q?" matching \u201c"+q+"\u201d":""}.`)}
+    await S.dl.save({filename:`TDC task log${q?" - "+q.replace(/[^\w ]+/g,"").trim().slice(0,40):""} ${todayISO()}.csv`,data:lines.join("\r\n")});toast(`Exported ${rows.length} entr${rows.length===1?"y":"ies"}${q?" matching \u201c"+q+"\u201d":""}.`)}
   catch(e){if(e&&e.code==="declined")return;toast("The export didn't finish. Try again.")}}
 async function clearOld(months){const c=new Date();c.setMonth(c.getMonth()-months);const cut=c.toISOString();let n=0;
   try{for(let i=0;i<100;i++){const s=await S.db.collection("log").where("at","<",cut).limit(200).get();if(!s.size)break;for(const d of s.docs){await S.db.doc("log/"+d.id).delete();n++}if(s.size<200)break}
@@ -1132,8 +1132,8 @@ function parseCSV(text){const rows=[];let row=[],cell="",q=false;text=text.repla
   return rows.filter(r=>r.some(x=>x.trim()!==""))}
 async function exportBackup(){if(!S.dl){toast("Downloads aren't available here.");return}
   try{toast("Preparing the backup…");const log=await fetchAllLog();
-    const data={app:"TDC Maintenance Tracker",kind:"backup",version:1,exportedAt:new Date().toISOString(),tasks:S.tasks.map(t=>({...t})),settings:{team:S.team,clinic:S.clinic,rules:S.rulesRaw,resets:S.resets},log};
-    await S.dl.save({filename:`TDC maintenance backup ${todayISO()}.json`,data:JSON.stringify(data,null,1)});
+    const data={app:"TDC Office Tasks",kind:"backup",version:1,exportedAt:new Date().toISOString(),tasks:S.tasks.map(t=>({...t})),settings:{team:S.team,clinic:S.clinic,rules:S.rulesRaw,resets:S.resets},log};
+    await S.dl.save({filename:`TDC tasks backup ${todayISO()}.json`,data:JSON.stringify(data,null,1)});
     toast(`Backup saved: ${data.tasks.length} tasks and ${log.length} log entr${log.length===1?"y":"ies"}.`)}
   catch(e){if(e&&e.code==="declined")return;toast("The backup didn't finish. Try again.")}}
 async function exportTasks(){if(!S.dl){toast("Downloads aren't available here.");return}
@@ -1247,10 +1247,10 @@ function tileSetupHTML(){
   else if(!t.on){state="<b>Off.</b> The Dashboard can't show tiles from here.";btns=`<button class="btn primary" data-tile="new">Turn on and copy code</button>`}
   else if(t.source==="config"){state="<b>On.</b> The code is set in config.php on the server, so it can only be changed there.";btns=`<button class="btn" data-tile="show">Copy code</button>`}
   else{state="<b>On.</b> Paste the code into the Dental Dashboard's settings.";btns=`<button class="btn" data-tile="show">Copy code</button><button class="btn" data-tile="new">New code</button><button class="btn danger" data-tile="off">Turn off</button>`}
-  return `<div class="section"><div class="sec-head"><h2>Dashboard tiles</h2></div><div class="list"><div class="io"><p class="note">Lets the TDC Dental Dashboard show two tiles from here: <b>Overdue maintenance</b> and <b>Due this week</b>. They show task names, dates and counts only.</p><p class="note">${state}</p>${btns?`<div class="toolbar">${btns}</div>`:""}<div id="tileOut"></div></div></div></div>`}
+  return `<div class="section"><div class="sec-head"><h2>Dashboard tiles</h2></div><div class="list"><div class="io"><p class="note">Lets the TDC Dental Dashboard show two tiles from here: <b>Overdue tasks</b> and <b>Due this week</b>. They show task names, dates and counts only.</p><p class="note">${state}</p>${btns?`<div class="toolbar">${btns}</div>`:""}<div id="tileOut"></div></div></div></div>`}
 async function tileAct(what){
-  if(what==="new"&&S.tile&&S.tile.on&&!confirm("Make a new tile code? The Dashboard stops showing the Maintenance Tracker tiles until the new code is pasted into its settings."))return;
-  if(what==="off"&&!confirm("Turn the Dashboard tiles off? The Dashboard stops showing the Maintenance Tracker tiles."))return;
+  if(what==="new"&&S.tile&&S.tile.on&&!confirm("Make a new tile code? The Dashboard stops showing the Office Tasks tiles until the new code is pasted into its settings."))return;
+  if(what==="off"&&!confirm("Turn the Dashboard tiles off? The Dashboard stops showing the Office Tasks tiles."))return;
   try{const r=await TDC.tileToken(what);S.tile={on:r.on,source:r.source};render();
     if(!r.key){toast("Dashboard tiles are off.");return}
     try{await navigator.clipboard.writeText(r.key);toast(what==="new"?"Tiles are on. Code copied: paste it into the Dashboard's settings.":"Tile code copied. Paste it into the Dashboard's settings.")}

@@ -1,6 +1,6 @@
 {
-  "name": "TDC Maintenance Tracker",
-  "short_name": "Maintenance",
+  "name": "TDC Office Tasks",
+  "short_name": "Tasks",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

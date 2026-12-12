@@ -1,6 +1,6 @@
 <?php
 /*
- * TDC Maintenance Tracker – data API
+ * TDC Office Tasks – data API
  *
  * The page (index.html) talks to this file with POST requests; every request except
  * "login" and "status" needs the sign-in cookie this file hands out. This file only checks

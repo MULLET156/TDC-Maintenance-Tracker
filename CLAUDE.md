@@ -1,6 +1,8 @@
-# For agents working on the TDC Maintenance Tracker
+# For agents working on TDC Office Tasks
 
-This app is part of Toledo Dental Care's office apps and shares one look with the Lab Tracker, Supply Room, Maintenance Tracker and the TDC Office suite.
+(Renamed from "Maintenance Tracker" on 2026-12-12; the repo was TDC-Maintenance-Tracker. A future equipment-maintenance log will be a separate app.)
+
+This app is part of Toledo Dental Care's office apps and shares one look with the Lab Tracker, Supply Room, Office Tasks and the TDC Office suite.
 
 ## Design rules (read first)
 
