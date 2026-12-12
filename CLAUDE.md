@@ -15,7 +15,7 @@ This app is part of Toledo Dental Care's office apps and shares one look with th
 
 ## Working on this repo
 
-- The real site is https://lightseagreen-chinchilla-404358.hostingersite.com. **Merging to `main` deploys it live**, and staff use it during clinic hours (Mon–Wed 8–5, Thu 8–2).
+- The real site is **https://tasks.toledodentalcare.app** (DNS at Cloudflare, a DNS-only CNAME to the Hostinger site; the old address https://lightseagreen-chinchilla-404358.hostingersite.com still works). **Merging to `main` deploys it live**, and staff use it during clinic hours (Mon–Wed 8–5, Thu 8–2).
 - Work on a branch and open a pull request. Pull the latest `main` and check open PRs first so newer work isn't overwritten.
 - **Merge as you go** (Ryan, 2026-11-16): merge your own PR once your checks pass, then open the live site right away and check what you changed; if anything broke, revert the PR at once. Contract changes still need Ryan's OK first.
 - Test locally before a PR: copy `config.sample.php` to `config.php`, set `DB_DRIVER` to `sqlite`, run `php -S 127.0.0.1:8000` in this folder, and use made-up data only.
