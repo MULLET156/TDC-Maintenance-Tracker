@@ -4,6 +4,8 @@
 
 Daily, weekly, monthly, quarterly and yearly recurring office tasks for Toledo Dental Care, plus a Downtime list for slow days, with a shared completion log. Staff sign in with one office password; tasks, the log and settings are stored in a MySQL database on Hostinger.
 
+**Live at https://tasks.toledodentalcare.app.** That name is a DNS-only CNAME record in Cloudflare (toledodentalcare.app) pointing at the Hostinger site, where it's added as a parked domain with its own HTTPS certificate. The original address, https://lightseagreen-chinchilla-404358.hostingersite.com, still works.
+
 ## Files
 
 | File | What it is |
