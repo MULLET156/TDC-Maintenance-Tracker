@@ -1,6 +1,6 @@
 <?php
 /*
- * TDC Maintenance Tracker – settings
+ * TDC Office Tasks – settings
  *
  * Copy this file to config.php (in the same folder) and fill it in.
  * config.php is never committed to GitHub, so your passwords stay on the server.

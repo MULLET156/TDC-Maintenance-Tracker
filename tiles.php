@@ -1,6 +1,6 @@
 <?php
 /*
- * TDC Maintenance Tracker – Dental Dashboard tiles
+ * TDC Office Tasks – Dental Dashboard tiles
  *
  * GET /tdc/tiles/overdue   and   GET /tdc/tiles/due-week
  * (TDC-Office-Plan CONTRACT §5 plus the standalone-app rules agreed in TDC-Office-Plan#23).
@@ -92,7 +92,7 @@ $updated = (new DateTimeImmutable('now', $tz))->format(DATE_ATOM);
 if ($id === 'overdue') {
     $n = count($over);
     tile_out(200, [
-        'title'   => 'Overdue maintenance',
+        'title'   => 'Overdue tasks',
         'value'   => $n === 0 ? 'None overdue' : $n . ' overdue',
         'status'  => $n === 0 ? 'ok' : 'alert',
         'items'   => array_map(fn($t) => ['text' => $label($t) . ' · was due ' . $fmt($t['due'], false), 'href' => $base . '/#over'], array_slice($over, 0, 8)),
